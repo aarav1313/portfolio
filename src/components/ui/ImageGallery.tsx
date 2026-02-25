@@ -14,12 +14,12 @@ export function ImageGallery({ images, title = "Image" }: ImageGalleryProps) {
 
   const goPrev = useCallback(() => {
     if (expandedIndex === null) return;
-    setExpandedIndex((i) => (i === 0 ? images.length - 1 : i - 1));
+    setExpandedIndex((i) => (i === null ? 0 : i === 0 ? images.length - 1 : i - 1));
   }, [expandedIndex, images.length]);
 
   const goNext = useCallback(() => {
     if (expandedIndex === null) return;
-    setExpandedIndex((i) => (i === images.length - 1 ? 0 : i + 1));
+    setExpandedIndex((i) => (i === null ? 0 : i === images.length - 1 ? 0 : i + 1));
   }, [expandedIndex, images.length]);
 
   useEffect(() => {
