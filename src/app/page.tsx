@@ -74,7 +74,7 @@ export default function Home() {
   </p>
           </div>
 
-          <div className="flex flex-col gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {projects.map((project) => (
               <WorkCard
                 key={project.slug}
@@ -82,6 +82,7 @@ export default function Home() {
                 outcome={project.outcome}
                 tags={project.tags}
                 image={project.image}
+                imagePosition={project.imagePosition}
                 status={project.status}
                 link={`/work/${project.slug}`}
               />
@@ -186,7 +187,7 @@ export default function Home() {
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </a>
               <a
-                href="https://linkedin.com/in/"
+                href="https://www.linkedin.com/in/aarav-singh-negi-4216a61a8/"
                 target="_blank"
                 rel="noreferrer"
                 className="group flex items-center gap-2 text-lg font-medium border-b border-background/20 pb-1 hover:border-background transition-colors dark:border-foreground/20 dark:hover:border-foreground"

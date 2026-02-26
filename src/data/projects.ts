@@ -4,6 +4,8 @@ export interface Project {
   outcome: string;
   tags: string[];
   image?: string;
+  /** Optional object-position for the card image (e.g. "center 65%" to show more of the bottom). */
+  imagePosition?: string;
   /** Optional label shown beside the title (e.g. "Building..."). */
   status?: string;
   /** Longer description for the project detail page. Use \n for paragraphs. */
@@ -54,6 +56,19 @@ Built end-to-end from concept to launch, Shelfie! focuses on thoughtful UX, modu
 I built it end-to-end from concept to MVP, shaping the product experience, designing the interface, and developing the core functionality to create a smarter, more intuitive way to manage everyday finances.`,
     uiImages: ["/wally1.jpg", "/wally2.png", "/wally3.jpg"],
     uiImageTitles: ["Home", "Insights", "Chat"],
+  },
+  {
+    slug: "drift-rush",
+    title: "Drift Rush",
+    imagePosition: "center 75%",
+    outcome:
+      "Built Drift Rush, a fast-paced hypercasual reflex game where players smash through obstacles and opponents as the challenge ramps up level by level.",
+    tags: ["Unity", "Hypercasual", "Game Dev", "C#"],
+    image: "/drift%20logo.png",
+    content: `Drift Rush is a low-poly hypercasual action game built around speed, reflexes, and constant escalation. Players race through fast-paced levels, smashing obstacles and opponents as the challenge intensifies, designed as a quick, addictive arcade experience with strong replayability.
+
+Built using Unity3D and C#, I designed and developed the game, shaping core mechanics, progression systems, and the overall gameplay feel. The project secured publishing deals with Voodoo and SayGames - two of the world's largest hypercasual mobile publishers known for scaling globally successful titles, validating the concept and gameplay direction early on.`,
+    uiImages: ["/drift1.jpg", "/drift2.jpg", "/drift3.jpg", "/drift4.jpg"],
   },
 ];
 
