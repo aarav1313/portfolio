@@ -8,9 +8,26 @@ interface ProjectImageGalleryProps {
   images: string[];
   titles?: string[];
   projectTitle: string;
+  /** CSS aspect-ratio for each tile, e.g. "9 / 16". Defaults to a phone screen. */
+  aspect?: string;
 }
 
-export function ProjectImageGallery({ images, titles, projectTitle }: ProjectImageGalleryProps) {
+export function ProjectImageGallery({
+  images,
+  titles,
+  projectTitle,
+  aspect = "393 / 852",
+}: ProjectImageGalleryProps) {
+  // Keep the row full: 3 shots get 3 columns, not 4 with a hole in it.
+  const columns =
+    images.length <= 1
+      ? "sm:grid-cols-1"
+      : images.length === 2
+        ? "sm:grid-cols-2"
+        : images.length === 3
+          ? "sm:grid-cols-3"
+          : "sm:grid-cols-4";
+
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   const goPrev = useCallback(() => {
@@ -42,7 +59,9 @@ export function ProjectImageGallery({ images, titles, projectTitle }: ProjectIma
 
   return (
     <>
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 md:gap-10 justify-items-center">
+      <div
+        className={`grid grid-cols-2 ${columns} gap-6 sm:gap-8 md:gap-10 justify-items-center`}
+      >
         {images.map((src, i) => (
           <button
             key={i}
@@ -50,7 +69,10 @@ export function ProjectImageGallery({ images, titles, projectTitle }: ProjectIma
             onClick={() => setExpandedIndex(i)}
             className="group relative w-full max-w-[240px] sm:max-w-[280px] md:max-w-[320px] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 focus-visible:ring-offset-2 rounded-lg"
           >
-            <div className="relative aspect-[393/852] w-full overflow-hidden rounded-lg border-2 border-foreground/15 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.15)] dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.4)] transition-all duration-300 group-hover:shadow-[0_32px_64px_-12px_rgba(0,0,0,0.2)] dark:group-hover:shadow-[0_32px_64px_-12px_rgba(0,0,0,0.5)] group-hover:-translate-y-1 cursor-pointer">
+            <div
+              style={{ aspectRatio: aspect }}
+              className="relative w-full overflow-hidden rounded-2xl border border-border shadow-[0_25px_50px_-18px_rgba(0,0,0,0.3)] dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.6)] transition-all duration-500 group-hover:shadow-[0_34px_64px_-18px_rgba(0,0,0,0.4)] group-hover:-translate-y-1.5 cursor-pointer"
+            >
               <Image
                 src={src}
                 alt={titles?.[i] ?? `${projectTitle} screen ${i + 1}`}
@@ -60,7 +82,7 @@ export function ProjectImageGallery({ images, titles, projectTitle }: ProjectIma
               />
             </div>
             {titles?.[i] && (
-              <p className="mt-2 text-center text-sm text-muted-foreground font-medium">
+              <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                 {titles[i]}
               </p>
             )}
@@ -106,8 +128,10 @@ export function ProjectImageGallery({ images, titles, projectTitle }: ProjectIma
             <div
               className="relative rounded-lg shadow-2xl overflow-hidden"
               style={{
-                width: "min(85vw, calc(90vh * 393 / 852))",
-                height: "min(90vh, calc(85vw * 852 / 393))",
+                aspectRatio: aspect,
+                maxWidth: "85vw",
+                maxHeight: "90vh",
+                height: "90vh",
               }}
             >
               <Image

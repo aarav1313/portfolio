@@ -5,85 +5,154 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { accent, type AccentKey } from "@/lib/accents";
 
 interface WorkCardProps {
-    title: string;
-    outcome: string;
-    tags: string[];
-    link?: string;
-    image?: string;
-    /** Optional object-position for the image (e.g. "center 65%"). */
-    imagePosition?: string;
-    status?: string;
+  title: string;
+  outcome: string;
+  tags: string[];
+  link?: string;
+  image?: string;
+  imagePosition?: string;
+  imageFit?: "cover" | "contain";
+  status?: string;
+  kicker?: string;
+  accentKey?: AccentKey;
+  index: number;
 }
 
-const MotionLink = motion(Link);
+const MotionLink = motion.create(Link);
 
-export function WorkCard({ title, outcome, tags, link, image, imagePosition, status }: WorkCardProps) {
-    const Comp = link ? MotionLink : motion.a;
-    const href = link || "#";
-    return (
-        <Comp
-            href={href}
+export function WorkCard({
+  title,
+  outcome,
+  tags,
+  link,
+  image,
+  imagePosition,
+  imageFit = "contain",
+  status,
+  kicker,
+  accentKey = "flame",
+  index,
+}: WorkCardProps) {
+  const a = accent(accentKey);
+  const href = link || "#";
+
+  return (
+    <MotionLink
+      href={href}
+      className={cn(
+        "group relative block w-full overflow-hidden rounded-[1.75rem] border border-border bg-card",
+        "transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(.2,.8,.2,1)]",
+        "hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-32px_rgba(0,0,0,0.5)]"
+      )}
+      style={{ ["--card-accent" as string]: a.css }}
+      initial={{ opacity: 0, y: 26 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.55, ease: [0.21, 0.47, 0.32, 0.98] }}
+    >
+      {/* accent hairline that fills in on hover */}
+      <span
+        aria-hidden
+        className="absolute inset-x-0 top-0 z-20 h-[3px] origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-x-100"
+        style={{ background: a.css }}
+      />
+
+      {/* media */}
+      <div className="relative h-56 w-full overflow-hidden border-b border-border sm:h-64">
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            background: `radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, ${a.css} 26%, transparent), transparent 70%)`,
+          }}
+        />
+        <div aria-hidden className="absolute inset-0 bg-dots opacity-70" />
+
+        {image ? (
+          <Image
+            src={image}
+            alt={title}
+            fill
             className={cn(
-                "group block w-full rounded-2xl border border-border bg-card p-1 md:p-2 transition-all",
-                "hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:hover:shadow-[0_8px_30px_rgb(255,255,255,0.02)]",
-                "hover:-translate-y-[2px]"
+              "transition-transform duration-[900ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.06]",
+              imageFit === "cover" ? "object-cover" : "object-contain p-8 sm:p-10"
             )}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, ease: [0.21, 0.47, 0.32, 0.98] }}
+            style={imagePosition ? { objectPosition: imagePosition } : undefined}
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+        ) : null}
+
+        {/* index chip */}
+        <span
+          aria-hidden
+          className="absolute left-4 top-4 rounded-full border border-border/70 bg-background/70 px-2.5 py-1 font-mono text-[10px] tracking-[0.18em] text-muted-foreground backdrop-blur-md"
         >
-            <span className="flex flex-col h-full w-full overflow-hidden rounded-xl">
-                {/* Image on top, full card width */}
-                <div className="relative h-60 w-full shrink-0 overflow-hidden bg-muted/50 rounded-t-lg border-b border-border">
-                    {image ? (
-                        <Image
-                            src={image}
-                            alt={title}
-                            fill
-                            className="object-cover"
-                            style={imagePosition ? { objectPosition: imagePosition } : undefined}
-                            sizes="(max-width: 768px) 100vw, 50vw"
-                        />
-                    ) : null}
-                    <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-foreground/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                </div>
+          {String(index + 1).padStart(2, "0")}
+        </span>
 
-                {/* Content below */}
-                <div className="flex flex-col justify-between p-6 md:p-8">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <div className="flex items-center gap-2 flex-wrap">
-                                <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>
-                                {status && (
-                                    <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
-                                        {status}
-                                    </span>
-                                )}
-                            </div>
-                            <div className="text-muted-foreground transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-foreground">
-                                <ArrowUpRight className="h-5 w-5" />
-                            </div>
-                        </div>
-                        <p className="text-base text-muted-foreground leading-relaxed font-medium">
-                            {outcome}
-                        </p>
-                    </div>
+        {status && (
+          <span
+            className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] backdrop-blur-md"
+            style={{
+              borderColor: `color-mix(in srgb, ${a.css} 45%, transparent)`,
+              background: `color-mix(in srgb, ${a.css} 14%, var(--card))`,
+              color: a.css,
+            }}
+          >
+            <span
+              className="h-1.5 w-1.5 animate-pulse rounded-full"
+              style={{ background: a.css }}
+            />
+            {status}
+          </span>
+        )}
+      </div>
 
-                    <div className="mt-6 flex flex-wrap gap-2">
-                        {tags.map((tag) => (
-                            <span
-                                key={tag}
-                                className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-foreground/80"
-                            >
-                                {tag}
-                            </span>
-                        ))}
-                    </div>
-                </div>
+      {/* body */}
+      <div className="flex flex-col gap-5 p-7 md:p-8">
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            {kicker && (
+              <p
+                className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em]"
+                style={{ color: a.css }}
+              >
+                {kicker}
+              </p>
+            )}
+            <h3 className="font-display text-[1.75rem] font-semibold leading-tight tracking-tight text-foreground">
+              {title}
+            </h3>
+          </div>
+
+          <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-400 group-hover:border-transparent group-hover:text-background"
+            style={{ ["--hover-bg" as string]: a.css }}
+          >
+            <span
+              aria-hidden
+              className="absolute h-10 w-10 scale-0 rounded-full transition-transform duration-400 group-hover:scale-100"
+              style={{ background: a.css }}
+            />
+            <ArrowUpRight className="relative h-4 w-4 transition-transform duration-400 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </span>
+        </div>
+
+        <p className="text-[0.975rem] leading-relaxed text-muted-foreground">{outcome}</p>
+
+        <div className="flex flex-wrap gap-2 pt-1">
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-border bg-muted/60 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground transition-colors duration-300 group-hover:border-foreground/15"
+            >
+              {tag}
             </span>
-        </Comp>
-    );
+          ))}
+        </div>
+      </div>
+    </MotionLink>
+  );
 }

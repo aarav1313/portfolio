@@ -39,9 +39,12 @@ export function CursorGlow() {
             animate={
                 active
                     ? {
-                          background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(255,255,255,0.03), transparent 40%)`,
+                          background: `radial-gradient(520px circle at ${mousePosition.x}px ${mousePosition.y}px, var(--halo), transparent 42%)`,
                       }
-                    : { background: "transparent" }
+                    : {
+                          background:
+                              "radial-gradient(520px circle at 0px 0px, var(--halo), transparent 42%)",
+                      }
             }
             transition={{ type: "tween", ease: "backOut", duration: 0.1 }}
         />
