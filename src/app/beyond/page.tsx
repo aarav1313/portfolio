@@ -75,7 +75,7 @@ Away from the screen it's keys, guitar and ukulele, badly and happily. My room i
 export default function BeyondPage() {
   return (
     <>
-      <Section className="pt-32 pb-10">
+      <Section className="pt-32 pb-10 lg:pb-36">
         <Container>
           <Link
             href="/"
@@ -85,18 +85,47 @@ export default function BeyondPage() {
             Back to home
           </Link>
 
-          <p className="label mb-5">Off the clock</p>
-          <h1 className="max-w-4xl font-display text-[2.75rem] font-bold leading-[0.95] tracking-[-0.03em] text-foreground sm:text-6xl md:text-7xl">
-            Beyond
-            <br />
-            <span className="font-editorial italic font-normal text-muted-foreground">
-              the work.
-            </span>
-          </h1>
-          <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            A few things I care about when I&rsquo;m not shipping product. Most of them involve
-            getting worse at something in public before getting better at it.
-          </p>
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
+            <div className="min-w-0">
+              <p className="label mb-5">Off the clock</p>
+              <h1 className="font-display text-[2.75rem] font-bold leading-[0.95] tracking-[-0.03em] text-foreground sm:text-6xl md:text-7xl">
+                Beyond
+                <br />
+                <span className="font-editorial italic font-normal text-muted-foreground">
+                  the work.
+                </span>
+              </h1>
+              <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+                A few things I care about when I&rsquo;m not shipping product. Most of them
+                involve getting worse at something in public before getting better at it.
+              </p>
+            </div>
+
+            <figure className="w-full">
+              {/* On lg the caption is taken out of flow so the photo itself —
+                  not the photo-plus-caption block — centres against the text. */}
+              <div className="relative mx-auto w-full max-w-[17rem]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] border border-border shadow-[0_30px_70px_-38px_rgba(0,0,0,0.75)]">
+                  <Image
+                    src="/cosplay.webp"
+                    alt="Aarav in a homemade Deadpool costume beside a friend dressed as the Riddler"
+                    fill
+                    priority
+                    sizes="272px"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-5 text-center lg:absolute lg:inset-x-0 lg:top-full">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-flame">
+                    Exhibit A
+                  </span>
+                  <span className="mt-2 block font-editorial text-xl italic leading-snug text-foreground/80 md:text-[1.4rem]">
+                    A mildly successful Deadpool cosplay.
+                  </span>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
         </Container>
       </Section>
 
