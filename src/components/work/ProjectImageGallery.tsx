@@ -10,6 +10,8 @@ interface ProjectImageGalleryProps {
   projectTitle: string;
   /** CSS aspect-ratio for each tile, e.g. "9 / 16". Defaults to a phone screen. */
   aspect?: string;
+  /** "phone" = narrow portrait tiles (default). "wide" = two big landscape tiles. */
+  layout?: "phone" | "wide";
 }
 
 export function ProjectImageGallery({
@@ -17,9 +19,11 @@ export function ProjectImageGallery({
   titles,
   projectTitle,
   aspect = "393 / 852",
+  layout = "phone",
 }: ProjectImageGalleryProps) {
+  const wide = layout === "wide";
   // Keep the row full: 3 shots get 3 columns, not 4 with a hole in it.
-  const columns =
+  const phoneColumns =
     images.length <= 1
       ? "sm:grid-cols-1"
       : images.length === 2
@@ -27,6 +31,7 @@ export function ProjectImageGallery({
         : images.length === 3
           ? "sm:grid-cols-3"
           : "sm:grid-cols-4";
+  const columns = wide ? "sm:grid-cols-2" : phoneColumns;
 
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
@@ -60,14 +65,16 @@ export function ProjectImageGallery({
   return (
     <>
       <div
-        className={`grid grid-cols-2 ${columns} gap-6 sm:gap-8 md:gap-10 justify-items-center`}
+        className={`grid ${wide ? "grid-cols-1" : "grid-cols-2"} ${columns} gap-6 sm:gap-8 md:gap-10 justify-items-center`}
       >
         {images.map((src, i) => (
           <button
             key={i}
             type="button"
             onClick={() => setExpandedIndex(i)}
-            className="group relative w-full max-w-[240px] sm:max-w-[280px] md:max-w-[320px] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 focus-visible:ring-offset-2 rounded-lg"
+            className={`group relative w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 focus-visible:ring-offset-2 rounded-lg ${
+              wide ? "" : "max-w-[240px] sm:max-w-[280px] md:max-w-[320px]"
+            }`}
           >
             <div
               style={{ aspectRatio: aspect }}

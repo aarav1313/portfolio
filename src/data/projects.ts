@@ -16,6 +16,8 @@ export interface Project {
   imagePosition?: string;
   /** How the card image sits in its frame. Logos want "contain", photos want "cover". */
   imageFit?: "cover" | "contain";
+  /** Square artwork for the detail-page thumbnail, when the card image is too wide to crop. */
+  imageSquare?: string;
   /** Optional label shown beside the title (e.g. "Building..."). */
   status?: string;
   /** Accent colour token used across the card + detail page. */
@@ -36,14 +38,51 @@ export interface Project {
   galleryAspect?: string;
   /** Label above the gallery. */
   galleryLabel?: string;
+  /** "phone" = narrow portrait tiles (default). "wide" = two big landscape tiles. */
+  galleryLayout?: "phone" | "wide";
+  /** Optional trailer / demo clip shown above the gallery. */
+  video?: { src: string; poster: string; label?: string };
 }
 
 export const projects: Project[] = [
   {
+    slug: "tower-breach",
+    title: "Tower Breach",
+    status: "In development",
+    accent: "flame",
+    kicker: "Mobile Game \u00b7 Godot",
+    outcome:
+      "A solo-built mobile shooter where every wall breaks. Breach the room, blow the floor, and fight your way up an apartment tower that falls apart as you play.",
+    tags: ["Godot", "Mobile", "Destruction", "Game Dev"],
+    image: "/tb-cover.jpg",
+    imageFit: "cover",
+    imageSquare: "/tb-square.jpg",
+    video: {
+      src: "/tb-trailer.mp4",
+      poster: "/tb-cover.jpg",
+      label: "Gameplay trailer",
+    },
+    content: `Tower Breach is a mobile shooter I am building alone in Godot \u2014 the game I wanted Mini Militia to grow into. Same pick-up-and-play feel, but the building is the toy: walls, floors and doors are all destructible, so cover is temporary and every route through a room is one you made yourself.
+
+There is no jetpack. You move like you are actually in a building \u2014 ladders, ziplines, lifts and stairwells \u2014 and fights happen at close range, through doorways and holes in the plaster. Breach a wall with C4, drop through a floor behind someone, or kick a door and clear the room the hard way.
+
+It is built for multiplayer. Players drop into the same tower by room code and take it apart together \u2014 so the cover you are hiding behind is only there until somebody else decides it is not. Emotes, killcams and the mess everyone leaves behind are half the reason to play it.`,
+    uiImages: ["/tb-tower.jpg", "/tb-lobby.jpg", "/tb-penthouse.jpg", "/tb-gym.jpg"],
+    uiImageTitles: [
+      "The Apartment Tower, street to penthouse",
+      "Lobby and street level",
+      "Penthouse",
+      "Gym, floor 3",
+    ],
+    galleryAspect: "2400 / 1080",
+    galleryLayout: "wide",
+    galleryLabel: "The map",
+  },
+  {
     slug: "instagram",
     title: "Bengaluru on Film",
     status: "Ongoing",
-    accent: "flame",
+    accent: "violet",
     kicker: "Branding & Filming",
     outcome:
       "Grew a Bangalore-focused Instagram page to 15k followers and 5M+ views in under 90 days — ideating, scripting, shooting and cutting every frame.",
@@ -99,23 +138,6 @@ Post-launch I scaled it into a revenue-generating product through organic growth
     uiImages: ["/Shelfie1.jpg", "/Shelfie2.jpg", "/Shelfie3.jpg", "/Shelfie4.jpg"],
     galleryAspect: "1242 / 2688",
     galleryLabel: "Inside the app",
-  },
-  {
-    slug: "quizz",
-    title: "Qu!zz",
-    status: "Building...",
-    accent: "violet",
-    kicker: "Realtime Multiplayer",
-    outcome:
-      "A real-time multiplayer trivia app inspired by QuizUp, built around competitive gameplay and the social energy of playing against a stranger at 1am.",
-    tags: ["Multiplayer", "Social", "Trivia"],
-    image: "/quizz-logo.jpg",
-    imageFit: "cover",
-    content: `Qu!zz is a real-time multiplayer trivia app currently in development, built for fast, competitive quiz battles between friends and strangers. Inspired by the social energy of QuizUp, it focuses on live matchmaking, leaderboards, and engaging social mechanics.
-
-The app is being built from the ground up with multiple categories, power-ups, and progression systems to drive replayability. I'm leading product and design end-to-end while working across the stack to take the MVP from concept toward launch.`,
-    uiImages: ["/quizz1.png", "/quizz2.png", "/quizz3.png", "/quizz4.png"],
-    uiImageTitles: ["Home screen", "Topic screen", "Profile screen", "Gameplay screen"],
   },
   {
     slug: "drift-rush",

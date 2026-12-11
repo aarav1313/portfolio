@@ -15,19 +15,19 @@ import { FADE_IN, STAGGER_CHILDREN } from "@/lib/motion";
 import { projects } from "@/data/projects";
 import { experience } from "@/data/experience";
 
-const ROTATING = ["products", "apps", "agents", "stories", "games"];
+const ROTATING = ["products", "apps", "games"];
 
 function RotatingWord() {
   const [i, setI] = useState(0);
 
   useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % ROTATING.length), 2200);
+    const t = setInterval(() => setI((n) => (n + 1) % ROTATING.length), 1300);
     return () => clearInterval(t);
   }, []);
 
   return (
     <motion.span layout className="relative inline-block overflow-hidden align-bottom">
-      {/* sizes the slot to the current word, animated by `layout` */}
+      {/* slot hugs the current word and animates its width, so no gap is left behind */}
       <span aria-hidden className="invisible font-editorial italic">
         {ROTATING[i]}
       </span>
@@ -37,7 +37,7 @@ function RotatingWord() {
           initial={{ y: "0.85em", opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: "-0.85em", opacity: 0 }}
-          transition={{ duration: 0.28, ease: [0.21, 0.47, 0.32, 0.98] }}
+          transition={{ duration: 0.2, ease: [0.21, 0.47, 0.32, 0.98] }}
           className="absolute inset-0 whitespace-nowrap font-editorial italic text-flame"
         >
           {ROTATING[i]}
@@ -111,7 +111,7 @@ export default function Home() {
 
               <motion.p
                 variants={FADE_IN}
-                className="mb-6 font-display text-2xl font-medium leading-[1.25] tracking-tight text-muted-foreground sm:text-3xl md:text-[2.25rem]"
+                className="mb-6 font-display text-2xl font-medium leading-[1.25] tracking-tight text-muted-foreground sm:text-3xl md:text-[2.25rem] lg:text-[1.75rem] xl:text-[2.05rem]"
               >
                 I design and ship{" "}
                 <span className="whitespace-nowrap">
@@ -154,14 +154,14 @@ export default function Home() {
 
             {/* ── right: portrait + quick facts ── */}
             <motion.div variants={FADE_IN} className="relative w-full lg:justify-self-end">
-              <div className="relative mx-auto w-full max-w-sm lg:mx-0 lg:max-w-none">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-border shadow-[0_34px_80px_-40px_rgba(0,0,0,0.75)]">
+              <div className="relative mx-auto w-full max-w-[20rem] lg:mx-0 lg:ml-auto">
+                <div className="relative aspect-square w-full overflow-hidden rounded-[2rem] border border-border shadow-[0_30px_70px_-38px_rgba(0,0,0,0.75)]">
                   <Image
-                    src="/dp.png"
+                    src="/dp.jpg"
                     alt="Aarav Singh Negi"
                     fill
                     priority
-                    sizes="(max-width: 1024px) 384px, 440px"
+                    sizes="320px"
                     className="object-cover"
                   />
                 </div>
@@ -172,11 +172,13 @@ export default function Home() {
                     { k: "Focus", v: "AI Product" },
                     { k: "Status", v: "Open to work" },
                   ].map((item) => (
-                    <div key={item.k} className="bg-card px-3 py-3.5 text-center">
+                    <div key={item.k} className="bg-card px-2 py-3.5 text-center">
                       <dt className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
                         {item.k}
                       </dt>
-                      <dd className="mt-1 text-[13px] font-medium text-foreground">{item.v}</dd>
+                      <dd className="mt-1 whitespace-nowrap text-xs font-medium text-foreground">
+                        {item.v}
+                      </dd>
                     </div>
                   ))}
                 </dl>

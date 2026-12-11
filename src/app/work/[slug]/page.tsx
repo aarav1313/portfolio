@@ -109,7 +109,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 >
                   <div aria-hidden className="absolute inset-0 bg-dots opacity-60" />
                   <Image
-                    src={project.image}
+                    src={project.imageSquare ?? project.image}
                     alt={`${project.title} logo`}
                     fill
                     className={
@@ -158,6 +158,31 @@ export default async function ProjectPage({ params }: PageProps) {
         </Container>
       </Section>
 
+      {project.video && (
+        <Section className="border-t border-border pt-12 pb-4 md:pt-14">
+          <Container className="max-w-6xl">
+            <div className="mb-8 flex items-center gap-3">
+              <span className="label">{project.video.label ?? "Trailer"}</span>
+              <span aria-hidden className="h-px flex-1 bg-border" />
+            </div>
+            <div
+              className="relative overflow-hidden rounded-[1.75rem] border border-border bg-black shadow-[0_34px_80px_-44px_rgba(0,0,0,0.8)]"
+              style={{ aspectRatio: "16 / 9" }}
+            >
+              {/* preload="none" so a 29MB file only downloads if someone presses play */}
+              <video
+                className="h-full w-full"
+                src={project.video.src}
+                poster={project.video.poster}
+                controls
+                playsInline
+                preload="none"
+              />
+            </div>
+          </Container>
+        </Section>
+      )}
+
       {project.uiImages.length > 0 && (
         <Section className="border-t border-border bg-muted/30 pt-12 pb-20 md:pt-14 md:pb-28">
           <Container className="max-w-6xl">
@@ -170,6 +195,7 @@ export default async function ProjectPage({ params }: PageProps) {
               titles={project.uiImageTitles}
               projectTitle={project.title}
               aspect={project.galleryAspect}
+              layout={project.galleryLayout}
             />
           </Container>
         </Section>
