@@ -146,7 +146,7 @@ Post-launch I scaled it into a revenue-generating product through organic growth
     kicker: "Unity Game",
     imagePosition: "center 75%",
     outcome:
-      "A hypercasual reflex game where you smash through obstacles and opponents as the chaos ramps up — picked up by Voodoo and SayGames.",
+      "A hypercasual reflex game where you smash through obstacles and opponents as the chaos ramps up — picked up by Voodoo and CrazyLabs.",
     tags: ["Unity", "Hypercasual", "Game Dev", "C#"],
     image: "/drift-logo.jpg",
     imageFit: "cover",
@@ -156,7 +156,7 @@ Post-launch I scaled it into a revenue-generating product through organic growth
     ],
     content: `Drift Rush is a low-poly hypercasual action game built around speed, reflexes, and constant escalation. Players race through fast-paced levels, smashing obstacles and opponents as the challenge intensifies, designed as a quick, addictive arcade experience with strong replayability.
 
-Built using Unity3D and C#, I designed and developed the game, shaping core mechanics, progression systems, and the overall gameplay feel. The project secured publishing deals with Voodoo and SayGames — two of the world's largest hypercasual mobile publishers known for scaling globally successful titles, validating the concept and gameplay direction early on.`,
+Built using Unity3D and C#, I designed and developed the game, shaping core mechanics, progression systems, and the overall gameplay feel. The project secured publishing deals with Voodoo and CrazyLabs — two of the world's largest hypercasual mobile publishers known for scaling globally successful titles, validating the concept and gameplay direction early on.`,
     uiImages: ["/drift1.jpg", "/drift2.jpg", "/drift3.jpg", "/drift4.jpg"],
   },
 ];
